@@ -1,0 +1,74 @@
+CSE433 PROJECT - SOB COMMAND (STEP BY STEP)
+==========================================
+
+SHORTCUT - EK COMMAND-E SOB
+---------------------------
+cd "/Users/md.siamshikder/Downloads/siam_cse433_project 3"
+bash show_all.sh 5
+
+STEP 0 - SETUP
+--------------
+xcode-select --install
+brew install libomp
+brew install open-mpi
+python3 -m pip install pillow
+python3 -m pip install matplotlib
+
+STEP 1 - PROJECT FOLDER-E JAO
+-----------------------------
+cd "/Users/md.siamshikder/Downloads/siam_cse433_project 3"
+
+STEP 2 - BUILD
+--------------
+make
+make mpi
+
+STEP 3 - INPUT IMAGE BANAO
+--------------------------
+./gen_image 1024 1024 demo.pgm 42
+
+STEP 4 - INPUT IMAGE DEKHA
+--------------------------
+python3 tools/pgm2png.py demo.pgm && open demo.png
+
+STEP 5 - BENCHMARK RUN
+----------------------
+./benchmark demo.pgm 5
+
+STEP 6 - OUTPUT IMAGE DEKHA
+---------------------------
+python3 tools/pgm2png.py out_point_op_1024x1024.pgm && open out_point_op_1024x1024.png
+python3 tools/pgm2png.py out_box_blur_1024x1024.pgm && open out_box_blur_1024x1024.png
+python3 tools/pgm2png.py out_sobel_1024x1024.pgm && open out_sobel_1024x1024.png
+
+STEP 7 - MPI RUN
+----------------
+mpirun -np 1 ./benchmark_mpi demo.pgm 5
+mpirun -np 2 ./benchmark_mpi demo.pgm 5
+mpirun -np 4 ./benchmark_mpi demo.pgm 5
+mpirun -np 8 ./benchmark_mpi demo.pgm 5
+
+STEP 8 - MPI OUTPUT IMAGE DEKHA
+-------------------------------
+python3 tools/pgm2png.py mpi_out_point_op_1024x1024.pgm && open mpi_out_point_op_1024x1024.png
+python3 tools/pgm2png.py mpi_out_box_blur_1024x1024.pgm && open mpi_out_box_blur_1024x1024.png
+python3 tools/pgm2png.py mpi_out_sobel_1024x1024.pgm && open mpi_out_sobel_1024x1024.png
+
+STEP 9 - CHOTO TEST
+-------------------
+./gen_image 512 512 test.pgm 42
+./benchmark test.pgm 3
+
+STEP 10 - AUTOMATED TEST
+------------------------
+make test
+make test-mpi
+
+STEP 11 - FULL BENCHMARK
+------------------------
+bash run_benchmark.sh
+
+STEP 12 - SPEEDUP GRAPH
+-----------------------
+python3 tools/plot_results.py
+open speedup_curves.png

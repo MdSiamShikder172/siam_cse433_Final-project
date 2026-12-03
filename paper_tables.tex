@@ -1,0 +1,94 @@
+% === TABLE I: OpenMP execution time (ms) ===
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Mean execution time in milliseconds (sequential and OpenMP). Each value is the average of \texttt{repeats} timed runs (default 5) after one untimed warm-up, measured with \texttt{omp\_get\_wtime()}.}
+\label{tab:omp_time}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Filter & Image & Seq & $p{=}1$ & $p{=}2$ & $p{=}4$ & $p{=}8$ \\
+\hline
+point\_op & 1024x1024 & 0.675 & 0.760 & 0.392 & 0.206 & 0.213 \\
+box\_blur & 1024x1024 & 0.198 & 1.570 & 0.800 & 0.607 & 0.540 \\
+sobel & 1024x1024 & 0.461 & 1.835 & 0.936 & 0.561 & 0.477 \\
+point\_op & 2048x2048 & 2.539 & 3.777 & 1.693 & 2.564 & 2.035 \\
+box\_blur & 2048x2048 & 2.540 & 8.354 & 5.755 & 2.538 & 1.554 \\
+sobel & 2048x2048 & 1.665 & 7.205 & 3.726 & 2.505 & 2.386 \\
+point\_op & 4096x4096 & 9.980 & 13.615 & 6.011 & 3.136 & 2.855 \\
+box\_blur & 4096x4096 & 3.094 & 23.817 & 11.992 & 7.121 & 16.559 \\
+sobel & 4096x4096 & 7.536 & 27.606 & 14.252 & 9.058 & 7.891 \\
+\hline
+\end{tabular}
+\end{table}
+
+% === TABLE II: OpenMP speedup and efficiency ===
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{OpenMP speedup $S(p)=T_1/T_p$ and efficiency $E(p)=S(p)/p$ for $p=2,4,8$ workers; $T_1$ is the sequential execution time of the same filter.}
+\label{tab:omp_speedup}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Filter & Image & $S_2$ & $S_4$ & $S_8$ & $E_2$ & $E_4$ & $E_8$ \\
+\hline
+point\_op & 1024x1024 & 1.723 & 3.276 & 3.171 & 0.861 & 0.819 & 0.396 \\
+box\_blur & 1024x1024 & 0.247 & 0.326 & 0.366 & 0.124 & 0.081 & 0.046 \\
+sobel & 1024x1024 & 0.492 & 0.822 & 0.966 & 0.246 & 0.205 & 0.121 \\
+point\_op & 2048x2048 & 1.500 & 0.990 & 1.248 & 0.750 & 0.248 & 0.156 \\
+box\_blur & 2048x2048 & 0.441 & 1.001 & 1.634 & 0.221 & 0.250 & 0.204 \\
+sobel & 2048x2048 & 0.447 & 0.665 & 0.698 & 0.223 & 0.166 & 0.087 \\
+point\_op & 4096x4096 & 1.660 & 3.182 & 3.496 & 0.830 & 0.796 & 0.437 \\
+box\_blur & 4096x4096 & 0.258 & 0.434 & 0.187 & 0.129 & 0.109 & 0.023 \\
+sobel & 4096x4096 & 0.529 & 0.832 & 0.955 & 0.264 & 0.208 & 0.119 \\
+\hline
+\end{tabular}
+\end{table}
+
+% === TABLE III: MPI results (1024x1024) ===
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{MPI results on the $1024\times1024$ input. Time is the slowest rank's mean measured with \texttt{MPI\_Wtime()} and reduced with \texttt{MPI\_MAX}; speedup uses a sequential baseline re-measured on rank 0 in each run.}
+\label{tab:mpi}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Filter & Ranks & Time (ms) & Speedup & Efficiency \\
+\hline
+point\_op & 1 & 2.334 & 1.123 & 1.123 \\
+point\_op & 2 & 1.115 & 0.592 & 0.296 \\
+point\_op & 4 & 3.297 & 0.324 & 0.081 \\
+point\_op & 8 & 20.847 & 0.090 & 0.011 \\
+box\_blur & 1 & 0.235 & 0.885 & 0.885 \\
+box\_blur & 2 & 0.382 & 0.510 & 0.255 \\
+box\_blur & 4 & 0.449 & 1.829 & 0.457 \\
+box\_blur & 8 & 8.367 & 0.138 & 0.017 \\
+sobel & 1 & 0.464 & 0.961 & 0.961 \\
+sobel & 2 & 0.776 & 0.577 & 0.289 \\
+sobel & 4 & 2.036 & 0.229 & 0.057 \\
+sobel & 8 & 16.332 & 0.115 & 0.014 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Speedup comparison on the $1024\times1024$ image. OpenMP uses the sequential time in \texttt{results.csv} as $T_1$; MPI uses the sequential time measured inside each MPI run.}
+\label{tab:comparison}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Filter & Workers $p$ & OpenMP $S(p)$ & MPI $S(p)$ \\
+\hline
+point\_op & 2 & 1.723 & 0.592 \\
+point\_op & 4 & 3.276 & 0.324 \\
+point\_op & 8 & 3.171 & 0.090 \\
+box\_blur & 2 & 0.247 & 0.510 \\
+box\_blur & 4 & 0.326 & 1.829 \\
+box\_blur & 8 & 0.366 & 0.138 \\
+sobel & 2 & 0.492 & 0.577 \\
+sobel & 4 & 0.822 & 0.229 \\
+sobel & 8 & 0.966 & 0.115 \\
+\hline
+\end{tabular}
+\end{table}

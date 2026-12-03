@@ -1,0 +1,12 @@
+.DS_Store
+__MACOSX/
+__pycache__/
+*.pyc
+*.zip
+/benchmark
+/benchmark_mpi
+/gen_image
+/out_*.pgm
+/out_*.png
+/mpi_out_*.pgm
+/mpi_out_*.png
